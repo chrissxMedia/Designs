@@ -10,7 +10,7 @@ For rebuilding all of the logos you need the following software packages:
 - `python3`
 - `slimrb` (`gem install slim`)
 - Inkscape (pre-1.0 versions need custom hacks)
-- GIMP
+- GIMP 3 with Python-Fu
 
 Additionally you need our official fonts:
 
@@ -19,9 +19,16 @@ Additionally you need our official fonts:
 
 ## Building
 
-Remove the old build files and run
-`flags/csv2slim.py flags < flags/flags.csv && make -j$(nproc)`. Then open up all
-the GIMP files and export them.
+To rebuild everything, run:
+
+```sh
+make clean
+flags/csv2slim.py flags < flags/flags.csv
+make -j$(nproc)
+```
+
+If GIMP isn't on your PATH, set `GIMP` to its executable, for example
+`GIMP=/Applications/GIMP.app/Contents/MacOS/gimp` on macOS.
 
 Running `make` might require custom configuration, like with `inkscape` < 1.0:
 `INKSCAPE="inkscape -d 384 -e" make -j$(nproc)`
@@ -29,17 +36,3 @@ Running `make` might require custom configuration, like with `inkscape` < 1.0:
 ## Style guide
 
 ![](cm_style.svg)
-
-## A Rant about GIMP Scripting
-
-Scripting GIMP is horribly broken (at least on macOS), but thankfully you can
-use `xcftools`:
-
-```sh
-CFLAGS=-I/opt/homebrew/include LDFLAGS="-L/opt/homebrew/lib -lintl" ./configure --prefix=$HOME/.local
-make -j8 install
-```
-
-But they don't support xcf11…
-
-So you will have to export from GIMP yourself.
