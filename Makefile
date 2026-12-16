@@ -1,11 +1,16 @@
 INKSCAPE ?= inkscape -d 384 -o
+GIMP ?= gimp
 
 SLIM = $(wildcard *.slim) $(wildcard */*.slim) $(wildcard */*/*.slim)
 SVG = $(SLIM:.slim=.svg)
 PNG = $(SLIM:.slim=.png)
+PNG += $(shell printf '%s\n' *.xcf */*.xcf | sed 's/ /\\ /g; s/\.xcf$$/.png/')
 ASE = cm_style.ase
 
 all: $(SVG) $(PNG) $(ASE)
+
+%.png: %.xcf xcf2png.py
+	XCF="$(CURDIR)/$<" $(GIMP) -in --batch-interpreter=python-fu-eval -b - --quit < xcf2png.py
 
 %.png: %.svg
 	$(INKSCAPE) $@ $<
